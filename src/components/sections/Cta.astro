@@ -1,0 +1,42 @@
+<section class="cta_section" id="cta" data-theme-trigger="cta">
+  <div class="cta_content">
+    <div class="eyebrow">Full circle</div>
+    <h2>Spend your time on the product, not the payments.</h2>
+    <p>The hard part's already built. You just turn it on.</p>
+    <div class="button_row">
+      <a href="#" class="btn btn-primary">Start accepting cards</a>
+      <a href="#" class="btn btn-ghost">Talk to sales</a>
+    </div>
+  </div>
+
+  <footer class="cta_footer">
+    <span
+      >© {new Date().getFullYear()} Cardflow — built with Astro, GSAP &amp; Lenis</span
+    >
+  </footer>
+</section>
+
+<style>
+  .cta_content {
+    max-width: 32rem;
+  }
+
+  .cta_content p {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+  }
+
+  .cta_footer {
+    position: absolute;
+    bottom: var(--section-pad-y);
+    left: max(var(--section-pad-x), calc((100% - var(--max-w)) / 2));
+    right: max(var(--section-pad-x), calc((100% - var(--max-w)) / 2));
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    transition: border-color 0.6s ease;
+  }
+</style>

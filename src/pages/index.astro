@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import CardStage from "../components/CardStage.astro";
+import Hero from "../components/sections/Hero.astro";
+import Value from "../components/sections/Value.astro";
+import Tokenization from "../components/sections/Tokenization.astro";
+import Authentication from "../components/sections/Authentication.astro";
+import Authorization from "../components/sections/Authorization.astro";
+import Capture from "../components/sections/Capture.astro";
+import Settlement from "../components/sections/Settlement.astro";
+import Cta from "../components/sections/Cta.astro";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Cardflow — Payments, simplified</title>
+		<meta
+			name="description"
+			content="Cardflow orchestrates authentication, authorization, capture, and settlement across cardholders, merchants, acquirers, schemes, and issuers — behind one simple API."
+		/>
+	</head>
+	<body>
+		<div class="page">
+			<Header />
+			<CardStage />
+			<main class="page-main">
+				<Hero />
+				<Value />
+				<Tokenization />
+				<Authentication />
+				<Authorization />
+				<Capture />
+				<Settlement />
+				<Cta />
+			</main>
+		</div>
+
+		<script>
+			import { initAnimations } from "../scripts/animations";
+
+			document.addEventListener("DOMContentLoaded", () => {
+				initAnimations();
+			});
+		</script>
+	</body>
+</html>

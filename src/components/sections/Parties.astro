@@ -1,0 +1,74 @@
+<section class="parties_section" id="parties" data-theme-trigger="parties">
+  <div class="section_intro parties_intro">
+    <div class="eyebrow">Who's in the room</div>
+    <h2>Six parties. One handshake.</h2>
+    <p>
+      Five institutions. Five sets of rules and incentives. Cardflow sits
+      in the middle as one layer — so you integrate once, not five times.
+    </p>
+  </div>
+
+  <div class="parties_grid">
+    <article class="parties_item">
+      <h3>Cardholder</h3>
+      <p>Expects payment to just work — every time, everywhere.</p>
+    </article>
+    <article class="parties_item">
+      <h3>Merchant</h3>
+      <p>Wants the sale to clear, funds to land, disputes to stay rare.</p>
+    </article>
+    <article class="parties_item">
+      <h3>Acquirer</h3>
+      <p>The merchant's bank. Submits the transaction, carries the risk.</p>
+    </article>
+    <article class="parties_item">
+      <h3>Card scheme</h3>
+      <p>Visa, Mastercard. Routes messages, sets the rules.</p>
+    </article>
+    <article class="parties_item">
+      <h3>Issuer</h3>
+      <p>The cardholder's bank. Approves, declines, takes the risk.</p>
+    </article>
+    <article class="parties_item parties_item-cardflow">
+      <h3>Cardflow</h3>
+      <p>One integration for the merchant. ISO 8583 / 20022 to everyone else.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .parties_intro {
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .parties_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .parties_item {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    background: var(--surface);
+    transition: border-color 0.3s ease, background-color 0.6s ease;
+  }
+
+  .parties_item h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .parties_item p {
+    font-size: 0.9375rem;
+  }
+
+  .parties_item-cardflow {
+    border-color: var(--accent);
+  }
+
+  .parties_item-cardflow h3 {
+    color: var(--accent);
+  }
+</style>

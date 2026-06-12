@@ -1,0 +1,104 @@
+<section
+  class="settlement_section"
+  id="settlement"
+  data-theme-trigger="settlement"
+>
+  <div class="section_split section_split--reverse">
+    <div class="section_split_visual settlement_visual" aria-hidden="true">
+      <svg viewBox="0 0 240 360" class="settlement_bank" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="232" height="352" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+        <!-- header (the card overlaps this top area) -->
+        <g transform="translate(26 16) scale(0.85)" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="21" x2="22" y2="21" />
+          <line x1="6" y1="18" x2="6" y2="11" />
+          <line x1="12" y1="18" x2="12" y2="11" />
+          <line x1="18" y1="18" x2="18" y2="11" />
+          <path d="M3 8 12 3 21 8" />
+        </g>
+        <text class="bank_name" x="54" y="30">YOUR BANK</text>
+        <text class="bank_acct" x="54" y="46">•••• 1042</text>
+        <!-- coin that drops in from the card on settle -->
+        <g class="settle_coin">
+          <circle cx="120" cy="120" r="15" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+          <text x="120" y="125" text-anchor="middle" class="settle_coin_t">$</text>
+        </g>
+        <!-- deposit -->
+        <line x1="26" y1="160" x2="214" y2="160" stroke="var(--border)" stroke-width="1.5" />
+        <text class="bank_label" x="26" y="194">DEPOSITED</text>
+        <text class="settle_amount" id="settleAmount" x="26" y="236">$0.00</text>
+        <line x1="26" y1="268" x2="214" y2="268" stroke="var(--border)" stroke-width="1.5" />
+        <text class="bank_sub" x="26" y="300">Net of interchange</text>
+        <text class="bank_sub" x="26" y="324">Arrives T+1</text>
+      </svg>
+    </div>
+    <div class="section_split_copy">
+      <div class="eyebrow">Step 05 — Settlement</div>
+      <h2>Now you're paid.</h2>
+      <p>
+        The locked-in amount lands in your bank, net of interchange.
+        Predictable, and nothing for you to chase.
+      </p>
+      <div class="compliance_note">
+        <svg class="compliance_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+        <span>Paid out</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .settlement_visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .settlement_bank {
+    width: auto;
+    height: 100%;
+    max-height: 30rem;
+  }
+
+  .bank_name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    fill: var(--text);
+  }
+
+  .bank_acct,
+  .bank_sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    fill: var(--muted);
+  }
+
+  .bank_label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    fill: var(--muted);
+  }
+
+  .settle_amount {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 40px;
+    fill: var(--text);
+  }
+
+  .settle_coin_t {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    fill: var(--accent);
+  }
+
+  .settle_coin {
+    opacity: 0;
+  }
+</style>

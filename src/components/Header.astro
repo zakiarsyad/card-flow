@@ -1,0 +1,164 @@
+---
+const arrow = `<svg class="cta_arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5 9.5 6 6 9.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const menus = [
+  {
+    id: "products",
+    label: "Products",
+    intro: {
+      title: "The payment flow",
+      desc: "Five handoffs behind every tap — orchestrated behind one integration.",
+      cta: { label: "See how it works", href: "#parties" },
+    },
+    columns: [
+      {
+        label: "Stages",
+        links: [
+          { title: "Tokenization", desc: "Vault the PAN, ship a token", href: "#tokenization" },
+          { title: "Authentication", desc: "Prove it's really them", href: "#authentication" },
+          { title: "Authorization", desc: "Hold the funds in ms", href: "#authorization" },
+          { title: "Capture", desc: "Turn the hold into a charge", href: "#capture" },
+          { title: "Settlement", desc: "Move the money, net it out", href: "#settlement" },
+        ],
+      },
+      {
+        label: "Network",
+        links: [
+          { title: "The network", href: "#parties" },
+          { title: "Issuers & acquirers", href: "#authorization" },
+          { title: "Card schemes", href: "#parties" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "developers",
+    label: "Developers",
+    intro: {
+      title: "Build on Cardflow",
+      desc: "Docs, SDKs and a sandbox to ship your first charge in an afternoon.",
+      cta: { label: "Read the docs", href: "#" },
+    },
+    columns: [
+      {
+        label: "Resources",
+        links: [
+          { title: "Documentation", href: "#" },
+          { title: "API reference", href: "#" },
+          { title: "SDKs", href: "#" },
+          { title: "Changelog", href: "#" },
+        ],
+      },
+      {
+        label: "Operate",
+        links: [
+          { title: "Status", href: "#" },
+          { title: "Webhooks", href: "#" },
+          { title: "Sandbox", href: "#" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    intro: {
+      title: "Behind Cardflow",
+      desc: "The team building one integration for the entire card flow.",
+      cta: { label: "Get in touch", href: "#cta" },
+    },
+    columns: [
+      {
+        label: "Company",
+        links: [
+          { title: "About", href: "#" },
+          { title: "Customers", href: "#" },
+          { title: "Careers", href: "#" },
+        ],
+      },
+      {
+        label: "Connect",
+        links: [
+          { title: "Blog", href: "#" },
+          { title: "Contact", href: "#cta" },
+          { title: "Press", href: "#" },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<header class="navbar">
+  <div class="navbar_left">
+    <a class="navbar_logo" href="#hero" aria-label="Cardflow — home">
+      <svg class="logo_mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect class="logo_mark_bg" width="28" height="28" rx="8" />
+        <path class="logo_wave" d="M11.5 10a5 5 0 0 1 0 8" />
+        <path class="logo_wave" d="M14.5 7.5a8.5 8.5 0 0 1 0 13" />
+        <path class="logo_wave" d="M17.5 5a12 12 0 0 1 0 18" />
+      </svg>
+      <span class="logo_word">Cardflow</span>
+    </a>
+
+    <nav class="navbar_nav" aria-label="Primary">
+      {menus.map((menu) => (
+        <div class="nav_item nav_item--menu">
+          <button class="nav_link" type="button" aria-expanded="false">
+            {menu.label}
+            <svg class="nav_chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="nav_dropdown">
+            <div class="nav_dropdown_inner">
+              <div class="nav_dropdown_cols">
+                <div class="mega_intro">
+                  <span class="mega_intro_title">{menu.intro.title}</span>
+                  <p>{menu.intro.desc}</p>
+                  <a class="mega_cta" href={menu.intro.cta.href}>
+                    {menu.intro.cta.label}
+                    <Fragment set:html={arrow} />
+                  </a>
+                </div>
+                {menu.columns.map((col) => (
+                  <div class="mega_col">
+                    <span class="mega_label">{col.label}</span>
+                    {col.links.map((link) => (
+                      <a class="mega_link" href={link.href}>
+                        <span class="mega_link_head">
+                          <span class="mega_link_title">{link.title}</span>
+                          <svg class="mega_arrow" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5 9.5 6 6 9.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        {link.desc && <span class="mega_link_desc">{link.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              <div class="nav_dropdown_footer">
+                <a class="mega_footer_link" href="#cta">
+                  Talk to sales
+                  <Fragment set:html={arrow} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <a class="nav_link" href="#cta">Pricing</a>
+    </nav>
+  </div>
+
+  <div class="navbar_cta">
+    <a class="nav_signin" href="#">
+      Sign in
+      <Fragment set:html={arrow} />
+    </a>
+    <a class="btn btn-primary btn-sm" href="#cta">
+      Contact sales
+      <Fragment set:html={arrow} />
+    </a>
+  </div>
+</header>

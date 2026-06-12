@@ -1,0 +1,79 @@
+<section
+  class="authentication_section"
+  id="authentication"
+  data-theme-trigger="authentication"
+>
+  <div class="section_split section_split--reverse">
+    <div class="section_split_visual auth_visual" aria-hidden="true">
+      <svg
+        viewBox="0 0 240 420"
+        class="auth_phone"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- side buttons (so the silhouette clearly reads as a phone) -->
+        <rect x="16" y="108" width="4" height="22" rx="2" fill="var(--border)" />
+        <rect x="16" y="138" width="4" height="34" rx="2" fill="var(--border)" />
+        <rect x="220" y="128" width="4" height="44" rx="2" fill="var(--border)" />
+        <!-- phone body: clear white surface, same nuance as the checkout above -->
+        <rect x="20" y="10" width="200" height="400" rx="30" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+        <!-- dynamic-island notch -->
+        <rect x="92" y="26" width="56" height="15" rx="7.5" fill="var(--text)" opacity="0.85" />
+        <!-- header + body placeholder rows up top (the card overlaps these) -->
+        <rect x="44" y="92" width="118" height="14" rx="7" fill="var(--border)" opacity="0.55" />
+        <rect x="44" y="118" width="86" height="11" rx="5.5" fill="var(--border)" opacity="0.4" />
+        <rect x="44" y="162" width="152" height="10" rx="5" fill="var(--border)" opacity="0.35" />
+        <rect x="44" y="184" width="152" height="10" rx="5" fill="var(--border)" opacity="0.35" />
+        <rect x="44" y="206" width="104" height="10" rx="5" fill="var(--border)" opacity="0.35" />
+        <!-- OTP entry near the bottom: three filled, the last one active (accent) -->
+        <rect x="46" y="284" width="30" height="42" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+        <rect x="86" y="284" width="30" height="42" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+        <rect x="126" y="284" width="30" height="42" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+        <rect x="166" y="284" width="30" height="42" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+        <circle cx="61" cy="305" r="4" fill="var(--text)" />
+        <circle cx="101" cy="305" r="4" fill="var(--text)" />
+        <circle cx="141" cy="305" r="4" fill="var(--text)" />
+        <!-- submit button at the very bottom: soft + not full-width (mock UI, not the site CTA) -->
+        <rect x="68" y="348" width="104" height="42" rx="12" fill="var(--accent)" opacity="0.16" />
+        <text x="120" y="375" text-anchor="middle" class="auth_submit">Submit</text>
+        <!-- home indicator -->
+        <rect x="95" y="396" width="50" height="3" rx="2.5" fill="var(--text)" opacity="0.35" />
+      </svg>
+    </div>
+    <div class="section_split_copy">
+      <div class="eyebrow">Step 02 — Authentication</div>
+      <h2>Prove it's them, so the fraud isn't yours.</h2>
+      <p>
+        3-D Secure, a biometric, or a passkey — the issuer decides in real time. Clear it, and the liability is theirs.
+      </p>
+      <div class="compliance_note">
+        <svg class="compliance_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span>Liability shifted</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .auth_visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth_phone {
+    width: auto;
+    height: 100%;
+    max-height: 41rem;
+  }
+
+  .auth_submit {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    fill: var(--accent);
+  }
+</style>

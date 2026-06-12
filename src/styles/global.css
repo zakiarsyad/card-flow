@@ -1,0 +1,888 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  /* Mercury palette — warm off-white base, one restrained accent */
+  --bg: #f6f5f2; /* mercury warm off-white */
+  --surface: #fcfcfd; /* near-white cards / panels */
+  --text: #292a24; /* near-black ink */
+  --muted: rgba(41, 42, 36, 0.56);
+  --border: rgba(41, 42, 36, 0.1);
+  /* theme-agnostic hover tint: subtly darkens on light, lightens on dark */
+  --hover: rgba(125, 125, 140, 0.14);
+  /* card drop-shadow alpha + blur — scrubbed by initBackgroundFlow / the hero
+     resolve. Defaults match the HERO glow so the very first paint (before JS)
+     already looks like the glow, never a sharp un-posed card. */
+  --card-shadow-a: 0;
+  --card-blur: 44px;
+  --card-opacity: 0.42;
+  --accent: #5266eb; /* mercury blue-violet */
+
+  /* dark bookend tokens (used by the cta section) */
+  --bg-dark: #171621;
+  --text-dark: #ededf3;
+
+  /* radius system — same family as the logo mark (8px on a 28px square) */
+  --radius-sm: 8px; /* small chips, dropdown items */
+  --radius: 12px; /* buttons, hover pills, badges */
+  --radius-lg: 16px; /* panels */
+
+  --max-w: 1280px; /* content never spans wider than this */
+
+  --section-pad-x: clamp(1.5rem, 6vw, 6rem);
+  --section-pad-y: clamp(4rem, 12vh, 8rem);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  position: relative;
+}
+
+.page-main {
+  position: relative;
+  /* no stacking context here on purpose: the persistent card sits at z-index 50,
+     so most section content (z-auto) renders behind it as it travels — but the
+     hero content can lift itself above the card via its own z-index */
+}
+
+section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--section-pad-y);
+  /* keep at least the edge padding, but never let content exceed --max-w */
+  padding-inline: max(var(--section-pad-x), calc((100% - var(--max-w)) / 2));
+}
+
+/* Every section is transparent — the page's own background (on <body>) is
+   what you see, and its color is scrubbed across scroll progress in JS
+   (initBackgroundFlow). The whole viewport crossfades between the three
+   tones, so there is never a seam between two differently-colored sections. */
+section {
+  background: transparent;
+}
+
+/* ---------- Header ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem max(var(--section-pad-x), calc((100% - var(--max-w)) / 2));
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  /* ink always matches the page (var(--text) is scrubbed with the bg) */
+  color: var(--text);
+}
+
+/* Backdrop + hairline live on a pseudo-layer so the *color* can track the
+   animated page background instantly (no transition on background-color),
+   while the bar's appearance fades in only once scrolled (opacity). */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.navbar.is-scrolled::before {
+  opacity: 1;
+}
+
+.navbar_left {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* ---- Logo lockup ---- */
+.navbar_logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo_mark {
+  display: block;
+  flex: none;
+}
+
+.logo_mark_bg {
+  fill: var(--accent);
+}
+
+.logo_wave {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.logo_word {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ---- Nav + dropdowns ---- */
+.navbar_nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav_item {
+  position: static;
+}
+
+.nav_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.nav_link:hover,
+.nav_item--menu:hover .nav_link,
+.nav_item--menu:focus-within .nav_link {
+  opacity: 1;
+  background: var(--hover);
+}
+
+.nav_chevron {
+  transition: transform 0.2s ease;
+}
+
+.nav_item--menu:hover .nav_chevron,
+.nav_item--menu:focus-within .nav_chevron {
+  transform: rotate(180deg);
+}
+
+/* Full-bleed dropdown panel (Mercury-style), spanning the navbar width. */
+.nav_dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* invisible bridge over the navbar's bottom padding, so moving the cursor
+   from the trigger down into the panel never crosses a hover dead-zone */
+.nav_dropdown::before {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 1.5rem;
+}
+
+.nav_item--menu:hover .nav_dropdown,
+.nav_item--menu:focus-within .nav_dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav_dropdown_inner {
+  padding-block: 2.75rem 1.5rem;
+  padding-inline: max(var(--section-pad-x), calc((100% - var(--max-w)) / 2));
+}
+
+.nav_dropdown_cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.mega_intro {
+  max-width: 17rem;
+}
+
+.mega_intro_title {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mega_intro p {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.mega_cta,
+.mega_footer_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.mega_cta {
+  margin-top: 1.25rem;
+}
+
+.mega_footer_link {
+  font-size: 0.95rem;
+}
+
+.mega_label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.mega_link {
+  display: block;
+  padding: 0.4rem 0;
+}
+
+.mega_link_head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mega_link_title {
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: color 0.15s ease;
+}
+
+/* hover: only the text turns accent + a small arrow slides in — no bg change */
+.mega_link:hover .mega_link_title {
+  color: var(--accent);
+}
+
+.mega_arrow {
+  flex: none;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.mega_link:hover .mega_arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mega_link_desc {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.nav_dropdown_footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Right-side CTA ---- */
+.navbar_cta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav_signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.nav_signin:hover {
+  opacity: 1;
+  background: var(--hover);
+}
+
+.btn-sm {
+  padding: 0.625rem 1.25rem;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+/* Arrow that nudges right on hover, on every CTA it appears in */
+.cta_arrow {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.nav_signin:hover .cta_arrow,
+.btn:hover .cta_arrow,
+.mega_cta:hover .cta_arrow,
+.mega_footer_link:hover .cta_arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .navbar_nav,
+  .nav_signin {
+    display: none;
+  }
+}
+
+/* Compact the navbar CTA on small screens so it never crowds the bar */
+@media (max-width: 600px) {
+  .navbar {
+    padding-block: 1rem;
+  }
+
+  .btn-sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- Card stage (the persistent SVG card) ---------- */
+.card-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  width: min(40vw, 42vh, 520px);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  /* default to the hero pose (centered + scaled) so the pre-JS frame matches
+     what GSAP will set; also start hidden and fade in once JS poses it */
+  transform: translate(-50%, -50%) scale(3.4);
+  will-change: transform;
+  opacity: 0;
+}
+
+.card_inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+}
+
+.credit_card {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  /* shadow strength is scrubbed with the page: visible on light zones (grounds
+     the card), faded to nothing on the dark zones where it otherwise reads as
+     faint halo outlines behind the card */
+  filter: blur(var(--card-blur, 0px)) drop-shadow(0 28px 48px rgba(20, 17, 40, var(--card-shadow-a, 0.32)));
+  opacity: var(--card-opacity, 1);
+  transform-style: preserve-3d;
+  /* the tilt/float is driven by GSAP so it can be tweened perfectly flat when
+     the card taps into the checkout (see initCardPoseTravel) */
+}
+
+/* approval stamp — a clean round seal overhanging the card's top-right corner;
+   scaled/faded/rotated by GSAP per scroll (see initCardPoseTravel) */
+.approve_stamp {
+  position: absolute;
+  top: -4%;
+  right: -10%;
+  width: 56%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.approve_slip {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(20, 17, 40, 0.18));
+}
+
+.approve_check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1; /* drawn on by GSAP when the slip presses */
+}
+
+.slip_head {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  fill: var(--accent);
+}
+
+.slip_row {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1px;
+  fill: var(--muted);
+}
+
+/* SVG card typography */
+.cc_brand {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  fill: #fff;
+}
+
+.cc_number {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  fill: #fff;
+}
+
+.cc_label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+.cc_value {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  fill: #fff;
+}
+
+@media (max-width: 900px) {
+  .card-stage {
+    display: none;
+  }
+}
+
+/* ---------- Typography helpers ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  /* heavier weight + tight tracking so headings clearly out-rank body copy
+     (Refactoring UI: build hierarchy with weight + contrast, not size alone) */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Hero ---------- */
+.hero_content {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 60;
+}
+
+.hero_title {
+  position: relative;
+}
+
+.hero_content .button_row {
+  justify-content: center;
+}
+
+/* rotating word: a fixed-height slot the word slides through, with the width
+   animated so the trailing copy glides instead of jumping */
+.hero_rotator {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hero_rotator_word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero_subtitle {
+  margin: 1.5rem auto 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  max-width: 34rem;
+}
+
+/* ---------- Value (dark trust/overview beat after the hero) ---------- */
+.value_logos {
+  text-align: center;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.value_logos_label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.value_logos_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 3.25rem);
+}
+
+/* invented wordmarks — varied styling so they read as distinct brands;
+   faded by default, brighten on hover */
+.logo-word {
+  font-size: 1.375rem;
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+}
+
+.logo-word:hover {
+  opacity: 1;
+}
+.logo-w1 { font-weight: 700; letter-spacing: -0.02em; }
+.logo-w2 { font-weight: 600; letter-spacing: 0.18em; }
+.logo-w3 { font-weight: 500; font-style: italic; }
+.logo-w4 { font-weight: 600; }
+.logo-w5 { font-weight: 800; letter-spacing: -0.01em; }
+
+.value_statement {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.value_statement_muted {
+  color: var(--muted);
+}
+
+.value_grid {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* always-dark surfaces (this section lives in the dark zone) */
+.value_card {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.value_card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.value_card p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 900px) {
+  .value_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .value_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section_intro {
+  max-width: 30rem;
+}
+
+.section_intro p {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+/* ---------- Two-column "step" sections (copy + 3D card / SVG prop area) ---------- */
+.section_split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  width: 100%;
+}
+
+.section_split_copy {
+  max-width: 28rem;
+  order: 1;
+}
+
+.section_split_copy p {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+.section_split_visual {
+  order: 2;
+  position: relative;
+  height: clamp(16rem, 32vw, 24rem);
+}
+
+/* ---- Tokenization checkout illustration ---- */
+.tok_visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkout_site {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.checkout_label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.checkout_amount {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 26px;
+  fill: var(--text);
+}
+
+.checkout_pay {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  fill: var(--accent);
+}
+
+.section_split--reverse .section_split_copy {
+  order: 2;
+}
+
+.section_split--reverse .section_split_visual {
+  order: 1;
+}
+
+@media (max-width: 900px) {
+  .section_split {
+    grid-template-columns: 1fr;
+  }
+
+  .section_split_copy,
+  .section_split--reverse .section_split_copy {
+    order: 1;
+    max-width: none;
+  }
+
+  .section_split_visual,
+  .section_split--reverse .section_split_visual {
+    order: 2;
+    height: 14rem;
+  }
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.compliance_note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.compliance_icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.section_split_copy .badge {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* primary = the obvious action: solid accent, lifted off the page with an
+   accent-tinted shadow (Refactoring UI: make the primary action pop, use a
+   shadow to convey elevation) */
+.btn-primary {
+  background: var(--accent);
+  color: #fcfcfd;
+  border-color: transparent;
+  box-shadow: 0 8px 22px -8px rgba(82, 102, 235, 0.6);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(82, 102, 235, 0.7);
+}
+
+/* secondary stays quiet so the primary out-ranks it (emphasize by de-emphasizing) */
+.btn-ghost:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.button_row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}

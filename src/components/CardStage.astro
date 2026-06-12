@@ -1,0 +1,70 @@
+---
+// Persistent Cardflow card that floats over every section. Pure SVG/CSS —
+// no WebGL. It travels + scales on scroll (see initCardPoseTravel) and has a
+// subtle 2.5D tilt + float, but never flips.
+---
+
+<div class="card-stage" data-card-stage>
+  <div class="card_inner">
+    <svg class="credit_card" viewBox="0 0 384 242" role="img" aria-label="Cardflow card">
+      <defs>
+        <linearGradient id="cf-face" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5266EB" />
+          <stop offset="0.52" stop-color="#7C3AED" />
+          <stop offset="1" stop-color="#DB2777" />
+        </linearGradient>
+        <linearGradient id="cf-gloss" x1="0" y1="0" x2="0.65" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.3" />
+          <stop offset="0.5" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="cf-chip" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f7e7a8" />
+          <stop offset="1" stop-color="#c9a44a" />
+        </linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="384" height="242" rx="22" fill="url(#cf-face)" />
+      <rect x="0" y="0" width="384" height="242" rx="22" fill="url(#cf-gloss)" />
+
+      <text class="cc_brand" x="34" y="54">CARDFLOW</text>
+
+      <g transform="translate(322 32)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+        <path d="M0 6a9 9 0 0 1 0 14" />
+        <path d="M7 1a16 16 0 0 1 0 24" />
+        <path d="M14 -4a23 23 0 0 1 0 34" />
+      </g>
+
+      <g transform="translate(34 80)">
+        <rect width="50" height="38" rx="8" fill="url(#cf-chip)" />
+        <path d="M0 13h50 M0 25h50 M17 0v38 M33 0v38" stroke="#9a7c2e" stroke-width="1.1" opacity="0.55" />
+        <rect x="17" y="13" width="16" height="12" rx="2" fill="#e9d28f" stroke="#9a7c2e" stroke-width="1.1" />
+      </g>
+
+      <text class="cc_number" x="34" y="172">•••• •••• •••• 4218</text>
+
+      <text class="cc_label" x="34" y="200">CARD HOLDER</text>
+      <text class="cc_value" x="34" y="218">CARDFLOW</text>
+      <text class="cc_label" x="250" y="200">VALID THRU</text>
+      <text class="cc_value" x="250" y="218">08 / 29</text>
+
+      <g transform="translate(322 148)">
+        <circle cx="0" cy="0" r="15" fill="#ffffff" opacity="0.85" />
+        <circle cx="20" cy="0" r="15" fill="#ffffff" opacity="0.4" />
+      </g>
+    </svg>
+
+    <!-- approval stamp: a clean round seal, hidden until the card reaches
+         Authorization, where it presses on (scale + fade, driven by scroll in
+         initCardPoseTravel). Overhangs the card's top-right corner. -->
+    <div class="approve_stamp" aria-hidden="true">
+      <svg class="approve_slip" viewBox="0 0 150 108" fill="none">
+        <rect x="3" y="3" width="144" height="102" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+        <text class="slip_head" x="18" y="34">APPROVED</text>
+        <path class="approve_check" pathLength="1" d="M115 24 l6 7 l13 -15" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="18" y1="48" x2="132" y2="48" stroke="var(--border)" stroke-width="1.5" />
+        <text class="slip_row" x="18" y="69">AUTH · 04827</text>
+        <text class="slip_row" x="18" y="90">ISSUER · 0.4s</text>
+      </svg>
+    </div>
+  </div>
+</div>
