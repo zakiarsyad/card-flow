@@ -525,6 +525,85 @@ section {
   }
 }
 
+/* ---------- Mobile static card scenes ----------
+   On mobile the travelling card is off, so each step section composites a STILL
+   card into its illustration's resting pose. All hidden on desktop. */
+.card_face {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the SVG's own rect rx=22 is proportional; a fixed CSS radius over-rounds
+     the small mobile cards, so we leave the corners to the artwork */
+}
+
+.mcard,
+.mslip,
+.authz_scene {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* size each illustration wrapper to its art so a still card can dock onto it */
+  .tok_visual {
+    position: relative;
+    width: 18rem;
+    max-width: 100%;
+    margin: 3.5rem auto 0; /* room for the card overhanging the top */
+  }
+  .auth_visual {
+    position: relative;
+    width: 17rem;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .mcard {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 34px rgba(20, 17, 40, 0.22));
+    z-index: 2;
+  }
+
+  /* tokenization: vertical card tapped into the top of the checkout */
+  .mcard--tok {
+    width: 9.5rem;
+    left: 50%;
+    top: 2.5rem;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  /* authentication: card over the phone's top-left, hanging off the left */
+  .mcard--auth {
+    width: 12rem;
+    left: -3.5rem;
+    top: 5.5rem;
+  }
+
+  /* authorization: card + APPROVED slip (this step has no desktop visual) */
+  .authz_scene {
+    display: block;
+    position: relative;
+    width: 17rem;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .mcard--authz {
+    position: relative;
+    width: 100%;
+  }
+  .mslip {
+    display: block;
+    position: absolute;
+    width: 10.5rem;
+    right: -1.5rem;
+    top: -2rem;
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 10px 20px rgba(20, 17, 40, 0.16));
+    z-index: 3;
+  }
+}
+
 /* ---------- Typography helpers ---------- */
 .eyebrow {
   display: inline-flex;
@@ -786,6 +865,7 @@ p {
 @media (max-width: 900px) {
   .section_split {
     grid-template-columns: 1fr;
+    gap: clamp(2rem, 8vw, 3rem);
   }
 
   .section_split_copy,
@@ -794,10 +874,16 @@ p {
     max-width: none;
   }
 
+  /* let the visual size to its own illustration instead of a fixed box */
   .section_split_visual,
   .section_split--reverse .section_split_visual {
     order: 2;
-    height: 14rem;
+    height: auto;
+  }
+
+  /* checkout is landscape — a touch wider to balance the tall panels */
+  .checkout_site {
+    max-width: 18rem;
   }
 }
 

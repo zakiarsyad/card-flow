@@ -1,3 +1,7 @@
+---
+import CardArt from "../CardArt.astro";
+---
+
 <section
   class="authentication_section"
   id="authentication"
@@ -5,6 +9,7 @@
 >
   <div class="section_split section_split--reverse">
     <div class="section_split_visual auth_visual" aria-hidden="true">
+      <div class="mcard mcard--auth"><CardArt /></div>
       <svg
         viewBox="0 0 240 420"
         class="auth_phone"
@@ -68,6 +73,15 @@
     width: auto;
     height: 100%;
     max-height: 41rem;
+  }
+
+  /* mobile: size by width to match the capture/settlement panels' scale */
+  @media (max-width: 900px) {
+    .auth_phone {
+      width: 17rem;
+      height: auto;
+      max-height: none;
+    }
   }
 
   .auth_submit {

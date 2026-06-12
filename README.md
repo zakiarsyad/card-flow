@@ -1,4 +1,4 @@
-# Cardflow
+# Flow
 
 A one-page marketing site for a fictional card-payments infrastructure company —
 a portfolio piece showcasing scroll-animation craft. The whole page is one

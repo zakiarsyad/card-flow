@@ -1,12 +1,12 @@
 ---
-// Persistent Cardflow card that floats over every section. Pure SVG/CSS —
+// Persistent Flow card that floats over every section. Pure SVG/CSS —
 // no WebGL. It travels + scales on scroll (see initCardPoseTravel) and has a
 // subtle 2.5D tilt + float, but never flips.
 ---
 
 <div class="card-stage" data-card-stage>
   <div class="card_inner">
-    <svg class="credit_card" viewBox="0 0 384 242" role="img" aria-label="Cardflow card">
+    <svg class="credit_card" viewBox="0 0 384 242" role="img" aria-label="Flow card">
       <defs>
         <linearGradient id="cf-face" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#5266EB" />
@@ -26,7 +26,7 @@
       <rect x="0" y="0" width="384" height="242" rx="22" fill="url(#cf-face)" />
       <rect x="0" y="0" width="384" height="242" rx="22" fill="url(#cf-gloss)" />
 
-      <text class="cc_brand" x="34" y="54">CARDFLOW</text>
+      <text class="cc_brand" x="34" y="54">FLOW</text>
 
       <g transform="translate(322 32)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
         <path d="M0 6a9 9 0 0 1 0 14" />
@@ -43,7 +43,7 @@
       <text class="cc_number" x="34" y="172">•••• •••• •••• 4218</text>
 
       <text class="cc_label" x="34" y="200">CARD HOLDER</text>
-      <text class="cc_value" x="34" y="218">CARDFLOW</text>
+      <!-- <text class="cc_value" x="34" y="218">FLOW</text> -->
       <text class="cc_label" x="250" y="200">VALID THRU</text>
       <text class="cc_value" x="250" y="218">08 / 29</text>
 

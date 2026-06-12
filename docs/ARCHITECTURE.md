@@ -80,7 +80,7 @@ A persistent **SVG/CSS** card ([`CardStage.astro`](../src/components/CardStage.a
 fixed at the viewport center, that travels and scales across sections.
 
 - **Markup:** an inline SVG — gradient face (`#5266EB → #7C3AED → #DB2777`), gloss,
-  contactless mark (same arcs as the logo), chip, masked number, and Cardflow
+  contactless mark (same arcs as the logo), chip, masked number, and Flow
   branding. Fully on-brand and pixel-crisp.
 - **Travel:** `initCardPoseTravel()` tweens the `.card-stage` box across the
   viewport via one scrubbed timeline of `stageKeyframes` (`xPercent` / `yPercent` /

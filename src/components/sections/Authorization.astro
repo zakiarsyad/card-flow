@@ -1,3 +1,7 @@
+---
+import CardArt from "../CardArt.astro";
+---
+
 <section class="authorization_section" id="authorization" data-theme-trigger="authorization">
   <div class="section_split">
     <div class="section_split_copy">
@@ -15,6 +19,18 @@
         <span>Amount held</span>
       </div>
     </div>
-    <div class="section_split_visual" aria-hidden="true"></div>
+    <div class="section_split_visual" aria-hidden="true">
+      <div class="authz_scene">
+        <div class="mcard mcard--authz"><CardArt /></div>
+        <svg class="mslip" viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="144" height="102" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+          <text class="slip_head" x="18" y="34">APPROVED</text>
+          <path d="M115 24 l6 7 l13 -15" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="18" y1="48" x2="132" y2="48" stroke="var(--border)" stroke-width="1.5" />
+          <text class="slip_row" x="18" y="69">AUTH · 04827</text>
+          <text class="slip_row" x="18" y="90">ISSUER · 0.4s</text>
+        </svg>
+      </div>
+    </div>
   </div>
 </section>

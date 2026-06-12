@@ -1,14 +1,14 @@
-# Cardflow — Project Spec
+# Flow — Project Spec
 
 > **Type:** spec-driven documentation of the **current build**.
-> **Status:** source of truth for how Cardflow is structured, styled, and animated.
+> **Status:** source of truth for how Flow is structured, styled, and animated.
 > Companion deep-dives live in [`docs/`](docs/) — this file is the top-level contract.
 
 ---
 
 ## 1. Objective
 
-Cardflow is a **single-page marketing site for a fictional card-payments
+Flow is a **single-page marketing site for a fictional card-payments
 infrastructure company**. It exists as a **portfolio / demo piece** — a showcase of
 design and scroll-animation craft, not a real product.
 
@@ -22,7 +22,7 @@ peers, clients). **Audience of this repo:** the developer maintaining it.
 
 **Success = the experience feels "crystal-clear fintech"** (Mercury / Apple): calm,
 crisp, one restrained accent, buttery scroll, and a card that's unmistakably
-*Cardflow's*.
+*Flow's*.
 
 ---
 
@@ -54,7 +54,7 @@ src/
 │       Authorization, Capture, Settlement, Cta
 ├── scripts/animations.ts      # ALL scroll behaviour (single entry: initAnimations)
 └── styles/global.css          # design tokens (:root) + every component style
-public/favicon.svg             # the Cardflow logo mark
+public/favicon.svg             # the Flow logo mark
 docs/
 ├── DESIGN-SYSTEM.md           # palette, radius, spacing, type, components
 └── ARCHITECTURE.md            # page shape, scroll engine, background flow, card, navbar
@@ -130,7 +130,7 @@ Currently **manual / visual** — there is no automated suite.
   hovers, eyebrows).
 - Keep all scroll behaviour in `animations.ts`; scope section reveals per section.
 - Keep the card and all card art **original/fictional** (the contactless mark, the
-  `CARDFLOW` wordmark, masked digits).
+  `FLOW` wordmark, masked digits).
 - Verify desktop + mobile + a clean console before calling a change done.
 
 ### Ask first
@@ -146,7 +146,7 @@ Currently **manual / visual** — there is no automated suite.
 - **Never let content exceed `--max-w` (1280px).**
 - **Never hardcode** a color/radius/spacing value that a token already covers.
 - **Never ship real third-party brand assets** — the card art is all original
-  (contactless mark, `CARDFLOW` wordmark, masked digits). Keep it that way.
+  (contactless mark, `FLOW` wordmark, masked digits). Keep it that way.
 
 ---
 
