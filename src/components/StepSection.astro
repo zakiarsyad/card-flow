@@ -1,0 +1,47 @@
+---
+// Shared layout for the five payment-stage sections: eyebrow + title + body +
+// compliance note on one side, an illustration on the other. Copy always comes
+// first in the DOM (screen readers); `reverse` flips the VISUAL order via CSS.
+//
+// Slots:
+//   default     — the body paragraph text
+//   visual      — the illustration (svg + mobile static card)
+//   note-icon   — the 24x24 stroke path(s) for the compliance-note icon
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  note: string;
+  reverse?: boolean;
+  visualClass?: string;
+}
+const { id, eyebrow, title, note, reverse = false, visualClass = "" } = Astro.props;
+---
+
+<section class={`${id}_section`} id={id} aria-labelledby={`${id}-title`}>
+  <div class:list={["section_split", { "section_split--reverse": reverse }]}>
+    <div class="section_split_copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p><slot /></p>
+      <div class="compliance_note">
+        <svg
+          class="compliance_icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <slot name="note-icon" />
+        </svg>
+        <span>{note}</span>
+      </div>
+    </div>
+    <div class:list={["section_split_visual", visualClass]} aria-hidden="true">
+      <slot name="visual" />
+    </div>
+  </div>
+</section>

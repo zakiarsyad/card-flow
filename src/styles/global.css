@@ -27,10 +27,16 @@ button {
   cursor: pointer;
 }
 
+/* keyboard focus: a clear, on-brand ring on every interactive element */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* ---------- Design tokens ---------- */
 :root {
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SF Mono", ui-monospace, monospace;
 
   /* Mercury palette — warm off-white base, one restrained accent */
   --bg: #f6f5f2; /* mercury warm off-white */
@@ -47,10 +53,10 @@ button {
   --card-blur: 44px;
   --card-opacity: 0.42;
   --accent: #5266eb; /* mercury blue-violet */
-
-  /* dark bookend tokens (used by the cta section) */
-  --bg-dark: #171621;
-  --text-dark: #ededf3;
+  /* eyebrow kicker color — deepened from --accent so the small mono text clears
+     WCAG AA (4.5:1) on the light step backgrounds; dark sections override it
+     with a lighter tint below */
+  --eyebrow: #4a59d6;
 
   /* radius system — same family as the logo mark (8px on a 28px square) */
   --radius-sm: 8px; /* small chips, dropdown items */
@@ -85,6 +91,7 @@ body {
 section {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh; /* stable on mobile browsers with collapsing URL bars */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -392,22 +399,183 @@ section {
   transform: translateX(3px);
 }
 
-@media (max-width: 900px) {
+/* ---- Mobile hamburger + menu ---- */
+.nav_burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem; /* optical edge alignment with the bar padding */
+  border: none;
+  background: none;
+  color: var(--text);
+}
+
+/* the three lines: middle line is the element, top/bottom are pseudo-elements */
+.nav_burger_lines,
+.nav_burger_lines::before,
+.nav_burger_lines::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.nav_burger_lines {
+  position: relative;
+}
+
+.nav_burger_lines::before {
+  position: absolute;
+  top: -6px;
+}
+
+.nav_burger_lines::after {
+  position: absolute;
+  top: 6px;
+}
+
+/* open → morph to an X */
+.navbar.is-menu-open .nav_burger_lines {
+  background: transparent;
+}
+
+.navbar.is-menu-open .nav_burger_lines::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.navbar.is-menu-open .nav_burger_lines::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile_menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1; /* the menu is a child of .navbar — keep it under the bar's row */
+  display: none;
+  flex-direction: column;
+  padding: 5.5rem var(--section-pad-x) 2rem;
+  background: var(--bg);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+/* keep the logo + burger row painting above the overlay */
+.navbar.is-menu-open .navbar_left,
+.navbar.is-menu-open .navbar_cta {
+  position: relative;
+  z-index: 2;
+}
+
+.navbar.is-menu-open .mobile_menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile_group {
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile_summary,
+.mobile_toplink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile_summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile_toplink {
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile_chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.mobile_group[open] .mobile_chevron {
+  transform: rotate(180deg);
+}
+
+.mobile_sublinks {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.75rem;
+}
+
+.mobile_sublink {
+  padding: 0.5rem 0;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
+.mobile_footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile_signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mobile_contact {
+  justify-content: center;
+}
+
+/* Collapse the nav to the hamburger early — the full bar starts to crowd
+   around 970px (links nearly touch the CTAs), well before content stacks. */
+@media (max-width: 1024px) {
   .navbar_nav,
   .nav_signin {
     display: none;
   }
+
+  /* extra specificity to beat the later `.btn { display: inline-flex }` */
+  .navbar_cta .nav_contact {
+    display: none;
+  }
+
+  .nav_burger {
+    display: inline-flex;
+  }
+
+  .mobile_menu {
+    display: flex;
+  }
 }
 
-/* Compact the navbar CTA on small screens so it never crowds the bar */
+/* Tighten the bar's vertical padding on small screens */
 @media (max-width: 600px) {
   .navbar {
     padding-block: 1rem;
-  }
-
-  .btn-sm {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.8125rem;
   }
 }
 
@@ -573,10 +741,12 @@ section {
     transform: translate(-50%, -50%) rotate(90deg);
   }
 
-  /* authentication: card over the phone's top-left, hanging off the left */
+  /* authentication: card over the phone's lower-left. The wrapper is centered,
+     so a big negative offset clips the card's corner on narrow phones — keep
+     the overlap modest so it stays on-screen from 360px up. */
   .mcard--auth {
     width: 12rem;
-    left: -3.5rem;
+    left: -2rem;
     top: 5.5rem;
   }
 
@@ -613,8 +783,14 @@ section {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--eyebrow);
   margin-bottom: 1.25rem;
+}
+
+/* dark sections (hero, CTA) need a lighter kicker to clear AA on navy */
+.hero_section .eyebrow,
+.cta_section .eyebrow {
+  --eyebrow: #97a3ff;
 }
 
 .eyebrow::before {
@@ -622,7 +798,7 @@ section {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: currentColor;
 }
 
 h1,
@@ -652,6 +828,16 @@ p {
 }
 
 /* ---------- Hero ---------- */
+/* When JS is present, hide the hero copy before GSAP animates it in — this
+   prevents a flash of the copy painting, then being hidden, then revealed.
+   No `.js` class (JS off) → copy stays visible, so it never disappears. */
+.js .hero_tag,
+.js .hero_title,
+.js .hero_subtitle,
+.js .hero_button_wrapper {
+  opacity: 0;
+}
+
 .hero_content {
   max-width: 46rem;
   margin: 0 auto;
@@ -662,32 +848,23 @@ p {
 
 .hero_title {
   position: relative;
+  /* Each sentence ("Your customers tap." ≈ 9.4em) must fit on one line inside
+     the 46rem content box, or the hard <br> stacks into stubby orphan lines.
+     Cap below ~4.9rem so it fits at the top end; floor at 2rem so it fits
+     phones. Balance is a safety net if a clause ever does wrap. */
+  font-size: clamp(2rem, 7.3vw, 4.5rem);
+  text-wrap: balance;
 }
 
 .hero_content .button_row {
   justify-content: center;
 }
 
-/* rotating word: a fixed-height slot the word slides through, with the width
-   animated so the trailing copy glides instead of jumping */
-.hero_rotator {
-  display: inline-block;
-  position: relative;
-  overflow: hidden;
-  vertical-align: bottom;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.hero_rotator_word {
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
 .hero_subtitle {
   margin: 1.5rem auto 0;
   font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
   max-width: 34rem;
+  text-wrap: pretty; /* avoid a lone "are." widow on the last line */
 }
 
 /* ---------- Value (dark trust/overview beat after the hero) ---------- */
@@ -785,15 +962,6 @@ p {
   }
 }
 
-.section_intro {
-  max-width: 30rem;
-}
-
-.section_intro p {
-  margin-top: 1.25rem;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-}
-
 /* ---------- Two-column "step" sections (copy + 3D card / SVG prop area) ---------- */
 .section_split {
   display: grid;
@@ -817,27 +985,16 @@ p {
   order: 2;
   position: relative;
   height: clamp(16rem, 32vw, 24rem);
-}
-
-/* ---- Tokenization checkout illustration ---- */
-.tok_visual {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* ---- Tokenization checkout illustration ---- */
 .checkout_site {
   width: 100%;
   max-width: 22rem;
   height: auto;
-}
-
-.checkout_label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  fill: var(--muted);
 }
 
 .checkout_amount {
@@ -887,21 +1044,7 @@ p {
   }
 }
 
-/* ---------- Badges ---------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  border: 1px dashed var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
+/* ---------- Compliance note (the per-step icon + label line) ---------- */
 .compliance_note {
   display: inline-flex;
   align-items: center;
@@ -918,17 +1061,6 @@ p {
   height: 1.05rem;
   color: var(--accent);
   flex-shrink: 0;
-}
-
-.badge-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-}
-
-.section_split_copy .badge {
-  margin-top: 1.75rem;
 }
 
 /* ---------- Buttons ---------- */

@@ -8,7 +8,7 @@ const menus = [
     intro: {
       title: "The payment flow",
       desc: "Five handoffs behind every tap — orchestrated behind one integration.",
-      cta: { label: "See how it works", href: "#parties" },
+      cta: { label: "See how it works", href: "#tokenization" },
     },
     columns: [
       {
@@ -24,9 +24,9 @@ const menus = [
       {
         label: "Network",
         links: [
-          { title: "The network", href: "#parties" },
+          { title: "The network", href: "#value" },
           { title: "Issuers & acquirers", href: "#authorization" },
-          { title: "Card schemes", href: "#parties" },
+          { title: "Card schemes", href: "#authorization" },
         ],
       },
     ],
@@ -156,9 +156,49 @@ const menus = [
       Sign in
       <Fragment set:html={arrow} />
     </a>
-    <a class="btn btn-primary btn-sm" href="#cta">
+    <a class="btn btn-primary btn-sm nav_contact" href="#cta">
       Contact sales
       <Fragment set:html={arrow} />
     </a>
+    <button
+      class="nav_burger"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="nav_burger_lines"></span>
+    </button>
+  </div>
+
+  <!-- mobile menu (≤1024px); same nav, flattened into accordions -->
+  <div class="mobile_menu" id="mobile-menu">
+    <nav class="mobile_nav" aria-label="Mobile">
+      {menus.map((menu) => (
+        <details class="mobile_group">
+          <summary class="mobile_summary">
+            {menu.label}
+            <svg class="mobile_chevron" width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="mobile_sublinks">
+            {menu.columns.flatMap((col) => col.links).map((link) => (
+              <a class="mobile_sublink" href={link.href}>{link.title}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+      <a class="mobile_toplink" href="#cta">Pricing</a>
+    </nav>
+
+    <div class="mobile_footer">
+      <a class="mobile_signin" href="#">
+        Sign in
+        <Fragment set:html={arrow} />
+      </a>
+      <a class="btn btn-primary mobile_contact" href="#cta">
+        Contact sales
+        <Fragment set:html={arrow} />
+      </a>
+    </div>
   </div>
 </header>

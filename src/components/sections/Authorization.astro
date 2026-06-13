@@ -1,36 +1,35 @@
 ---
 import CardArt from "../CardArt.astro";
+import StepSection from "../StepSection.astro";
 ---
 
-<section class="authorization_section" id="authorization" data-theme-trigger="authorization">
-  <div class="section_split">
-    <div class="section_split_copy">
-      <div class="eyebrow">Step 03 — Authorization</div>
-      <h2>Making sure the card can pay.</h2>
-      <p>
-        We get the acquirer, scheme, and issuer to sign off, then hold the
-        amount — in under a second.
-      </p>
-      <div class="compliance_note">
-        <svg class="compliance_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span>Amount held</span>
-      </div>
+<StepSection
+  id="authorization"
+  eyebrow="Step 03 — Authorization"
+  title="Making sure the card can pay."
+  note="Amount held"
+>
+  We get the acquirer, scheme, and issuer to sign off, then hold the amount —
+  in under a second.
+
+  <Fragment slot="note-icon">
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </Fragment>
+
+  <Fragment slot="visual">
+    <!-- desktop shows the travelling card + APPROVED slip here; this static
+         scene is the mobile stand-in -->
+    <div class="authz_scene">
+      <div class="mcard mcard--authz"><CardArt /></div>
+      <svg class="mslip" viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="144" height="102" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
+        <text class="slip_head" x="18" y="34">APPROVED</text>
+        <path d="M115 24 l6 7 l13 -15" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="18" y1="48" x2="132" y2="48" stroke="var(--border)" stroke-width="1.5" />
+        <text class="slip_row" x="18" y="69">AUTH · 04827</text>
+        <text class="slip_row" x="18" y="90">ISSUER · 0.4s</text>
+      </svg>
     </div>
-    <div class="section_split_visual" aria-hidden="true">
-      <div class="authz_scene">
-        <div class="mcard mcard--authz"><CardArt /></div>
-        <svg class="mslip" viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="3" width="144" height="102" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
-          <text class="slip_head" x="18" y="34">APPROVED</text>
-          <path d="M115 24 l6 7 l13 -15" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="18" y1="48" x2="132" y2="48" stroke="var(--border)" stroke-width="1.5" />
-          <text class="slip_row" x="18" y="69">AUTH · 04827</text>
-          <text class="slip_row" x="18" y="90">ISSUER · 0.4s</text>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
+  </Fragment>
+</StepSection>

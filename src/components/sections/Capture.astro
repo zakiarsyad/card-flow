@@ -1,52 +1,47 @@
-<section class="capture_section" id="capture" data-theme-trigger="capture">
-  <div class="section_split">
-    <div class="section_split_copy">
-      <div class="eyebrow">Step 04 — Capture</div>
-      <h2>Now it's yours to collect.</h2>
-      <p>
-        Once confirmed, the hold becomes the amount you're owed. Nothing's left
-        your customer's account yet; it's locked in.
-      </p>
-      <div class="compliance_note">
-        <svg class="compliance_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="6" width="20" height="12" rx="2" />
-          <circle cx="12" cy="12" r="2.5" />
-          <path d="M6 12h.01M18 12h.01" />
-        </svg>
-        <span>Money moved</span>
-      </div>
-    </div>
-    <div class="section_split_visual capture_visual" aria-hidden="true">
-      <svg viewBox="0 0 240 390" class="capture_invoice" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10,18 L20,8 L30,18 L40,8 L50,18 L60,8 L70,18 L80,8 L90,18 L100,8 L110,18 L120,8 L130,18 L140,8 L150,18 L160,8 L170,18 L180,8 L190,18 L200,8 L210,18 L220,8 L230,18 L230,372 L220,382 L210,372 L200,382 L190,372 L180,382 L170,372 L160,382 L150,372 L140,382 L130,372 L120,382 L110,372 L100,382 L90,372 L80,382 L70,372 L60,382 L50,372 L40,382 L30,372 L20,382 L10,372 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="2" stroke-linejoin="round" />
-        <!-- header (the card overlaps this top area) -->
-        <text class="inv_label" x="26" y="46">RECEIPT</text>
-        <rect x="26" y="66" width="120" height="9" rx="4.5" fill="var(--border)" opacity="0.5" />
-        <rect x="26" y="84" width="78" height="9" rx="4.5" fill="var(--border)" opacity="0.4" />
-        <!-- line items -->
-        <line x1="26" y1="124" x2="214" y2="124" stroke="var(--border)" stroke-width="1.5" />
-        <text class="inv_row" x="26" y="156">Order</text>
-        <text class="inv_val" x="214" y="156" text-anchor="end">#4218</text>
-        <text class="inv_row" x="26" y="190">Authorization</text>
-        <text class="inv_val" x="214" y="190" text-anchor="end">04827</text>
-        <text class="inv_row" x="26" y="224">Status</text>
-        <text class="inv_val inv_ok" x="214" y="224" text-anchor="end">Captured</text>
-        <!-- total -->
-        <line x1="26" y1="258" x2="214" y2="258" stroke="var(--border)" stroke-width="1.5" />
-        <text class="inv_total_label" x="26" y="292">TOTAL CAPTURED</text>
-        <text class="capture_amount" id="captureAmount" x="26" y="334">$0.00</text>
-      </svg>
-    </div>
-  </div>
-</section>
+---
+import StepSection from "../StepSection.astro";
+---
+
+<StepSection
+  id="capture"
+  eyebrow="Step 04 — Capture"
+  title="Yours to collect, in full."
+  note="Funds captured"
+>
+  Once confirmed, the hold turns into a real charge — the exact amount you're
+  owed, with the payout one step away.
+
+  <Fragment slot="note-icon">
+    <rect x="2" y="6" width="20" height="12" rx="2" />
+    <circle cx="12" cy="12" r="2.5" />
+    <path d="M6 12h.01M18 12h.01" />
+  </Fragment>
+
+  <Fragment slot="visual">
+    <svg viewBox="0 0 240 390" class="capture_invoice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- torn-receipt outline (zigzag top + bottom) -->
+      <path d="M10,18 L20,8 L30,18 L40,8 L50,18 L60,8 L70,18 L80,8 L90,18 L100,8 L110,18 L120,8 L130,18 L140,8 L150,18 L160,8 L170,18 L180,8 L190,18 L200,8 L210,18 L220,8 L230,18 L230,372 L220,382 L210,372 L200,382 L190,372 L180,382 L170,372 L160,382 L150,372 L140,382 L130,372 L120,382 L110,372 L100,382 L90,372 L80,382 L70,372 L60,382 L50,372 L40,382 L30,372 L20,382 L10,372 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="2" stroke-linejoin="round" />
+      <!-- header (the card overlaps this top area) -->
+      <text class="inv_label" x="26" y="46">RECEIPT</text>
+      <rect x="26" y="66" width="120" height="9" rx="4.5" fill="var(--border)" opacity="0.5" />
+      <rect x="26" y="84" width="78" height="9" rx="4.5" fill="var(--border)" opacity="0.4" />
+      <!-- line items -->
+      <line x1="26" y1="124" x2="214" y2="124" stroke="var(--border)" stroke-width="1.5" />
+      <text class="inv_row" x="26" y="156">Order</text>
+      <text class="inv_val" x="214" y="156" text-anchor="end">#4218</text>
+      <text class="inv_row" x="26" y="190">Authorization</text>
+      <text class="inv_val" x="214" y="190" text-anchor="end">04827</text>
+      <text class="inv_row" x="26" y="224">Status</text>
+      <text class="inv_val inv_ok" x="214" y="224" text-anchor="end">Captured</text>
+      <!-- total -->
+      <line x1="26" y1="258" x2="214" y2="258" stroke="var(--border)" stroke-width="1.5" />
+      <text class="inv_total_label" x="26" y="292">TOTAL CAPTURED</text>
+      <text class="capture_amount" id="captureAmount" x="26" y="334">$0.00</text>
+    </svg>
+  </Fragment>
+</StepSection>
 
 <style>
-  .capture_visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .capture_invoice {
     width: auto;
     height: 100%;

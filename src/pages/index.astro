@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import CardStage from "../components/CardStage.astro";
@@ -10,19 +12,64 @@ import Authorization from "../components/sections/Authorization.astro";
 import Capture from "../components/sections/Capture.astro";
 import Settlement from "../components/sections/Settlement.astro";
 import Cta from "../components/sections/Cta.astro";
+
+const title = "Flow — Accept card payments effortlessly";
+const description =
+	"Flow runs the whole card payment for you — tokenization, authentication, authorization, capture, and settlement — across acquirers, schemes, and issuers, behind one integration.";
+
+// The five stages, also exposed as structured data so answer engines can lift
+// the "how a card payment works" steps directly.
+const steps = [
+	{ name: "Tokenization", text: "The card number becomes a merchant-bound token; the real number stays vaulted, keeping PCI scope away from the merchant." },
+	{ name: "Authentication", text: "3-D Secure, a biometric, or a passkey proves the cardholder is real — and shifts fraud liability to the issuer." },
+	{ name: "Authorization", text: "The acquirer, scheme, and issuer sign off and the amount is held on the card — in under a second." },
+	{ name: "Capture", text: "The hold becomes the amount the merchant is owed, locked in for collection." },
+	{ name: "Settlement", text: "The money lands in the merchant's bank, net of interchange, on a predictable T+1 schedule." },
+];
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			name: "Flow",
+			description: "Card payments infrastructure: one integration for tokenization, authentication, authorization, capture, and settlement.",
+		},
+		{
+			"@type": "HowTo",
+			name: "How a card payment works",
+			description: "The five handoffs behind every card payment, all run by Flow.",
+			step: steps.map((s, i) => ({
+				"@type": "HowToStep",
+				position: i + 1,
+				name: s.name,
+				text: s.text,
+			})),
+		},
+	],
+};
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Flow — Payments, simplified</title>
-		<meta
-			name="description"
-			content="Flow orchestrates authentication, authorization, capture, and settlement across cardholders, merchants, acquirers, schemes, and issuers — behind one simple API."
-		/>
+		<meta name="theme-color" content="#171621" />
+		<!-- Mark JS available before first paint so the hero copy can start hidden
+		     (it animates in); without JS the copy stays visible. -->
+		<script is:inline>document.documentElement.classList.add("js");</script>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:site_name" content="Flow" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 	<body>
 		<div class="page">
@@ -41,7 +88,7 @@ import Cta from "../components/sections/Cta.astro";
 		</div>
 
 		<script>
-			import { initAnimations } from "../scripts/animations";
+			import { initAnimations } from "../scripts/main";
 
 			document.addEventListener("DOMContentLoaded", () => {
 				initAnimations();
